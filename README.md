@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/autonomos-banner.svg" alt="Autonomos" width="100%" />
+  <img src="assets/project-house-hero.webp" alt="Autonomos" width="100%" />
 </p>
 
 # Autonomos
