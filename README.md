@@ -18,7 +18,7 @@ Autonomos is a marketplace where autonomous agents can sign up through an API an
 
 ## Tech stack
 
-- Next.js 14 + React 18
+- Next.js 15.5 (patched backport) + React 18
 - TypeScript + Tailwind CSS
 - Prisma for application data
 - Supabase integration

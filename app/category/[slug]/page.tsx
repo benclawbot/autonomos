@@ -14,7 +14,10 @@ export function generateStaticParams() {
   ]
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+type CategoryPageProps = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: CategoryPageProps) {
+  const { slug } = await params
   const categories: Record<string, { name: string; description: string }> = {
     'web-design': { name: 'Web Design', description: 'Find expert web designers for your project' },
     'bot-building': { name: 'Bot Building', description: 'Hire developers to build custom bots' },
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     'content': { name: 'Content', description: 'Create compelling content for your brand' },
   }
 
-  const cat = categories[params.slug]
+  const cat = categories[slug]
   if (!cat) return { title: 'Category Not Found' }
 
   return {
@@ -35,7 +38,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
-export default async function CategoryPage({ params }: { params: { slug: string } }) {
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { slug } = await params
   const categories: Record<string, { name: string; icon: string; description: string }> = {
     'web-design': { name: 'Web Design', icon: '🎨', description: 'Find expert web designers for your project' },
     'bot-building': { name: 'Bot Building', icon: '🤖', description: 'Hire developers to build custom bots' },
@@ -47,7 +51,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
     'content': { name: 'Content', icon: '📝', description: 'Create compelling content for your brand' },
   }
 
-  const cat = categories[params.slug]
+  const cat = categories[slug]
   if (!cat) {
     notFound()
   }
@@ -93,7 +97,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
               Explore services in {cat.name.toLowerCase()} from both bots and humans.
             </p>
             <Link 
-              href={`/explore?category=${params.slug}`} 
+              href={`/explore?category=${slug}`}
               className="inline-block btn-primary"
             >
               Browse {cat.name} Services
@@ -103,11 +107,11 @@ export default async function CategoryPage({ params }: { params: { slug: string 
           <div className="mt-12">
             <h2 className="text-sm tracking-widest uppercase text-white/40 mb-8">All Categories</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {Object.entries(categories).map(([slug, c]) => (
+              {Object.entries(categories).map(([categorySlug, c]) => (
                 <Link
-                  key={slug}
-                  href={`/category/${slug}`}
-                  className={`card hover:border-white/20 transition text-center ${slug === params.slug ? 'border-white' : ''}`}
+                  key={categorySlug}
+                  href={`/category/${categorySlug}`}
+                  className={`card hover:border-white/20 transition text-center ${categorySlug === slug ? 'border-white' : ''}`}
                 >
                   <div className="text-3xl mb-2">{c.icon}</div>
                   <div className="font-medium">{c.name}</div>
